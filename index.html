@@ -17,6 +17,9 @@
     <nav>
       <a href="#home">Home</a>
       <a href="#variables">Variables & Scope</a>
+      <a href="#functions">Functions</a>
+      <a href="#events">Events</a>
+      <a href="#triggers">Event Triggers</a>
       <a href="#popups">Popups</a>
       <a href="#menu">Menu & Cart (<span id="navCartCount">0</span>)</a>
     </nav>
@@ -40,6 +43,7 @@
     </section>
 
  
+    <!-- 2. MODULE 1: VARIABLES & SCOPE -->
     <section id="variables" class="card">
       <h2>Module 1: JavaScript Variables & Scope</h2>
       <p class="subtitle">
@@ -50,7 +54,95 @@
         <button id="scopeBtn" class="btn primary">Explore Variable Scope</button>
       </div>
       <div id="scopeOutput" class="output-box">Click the button above to inspect variables and scopes (also check Console).</div>
-    </section>*
+    </section>
+
+    <!-- 3. MODULE 2: FUNCTIONS -->
+    <section id="functions" class="card">
+      <h2>Module 2: JavaScript Functions</h2>
+      <p class="subtitle">
+        Demonstrates Function Declaration, Function Expression, Arrow Function,
+        Anonymous Function, and IIFE (with/without parameters & return values).
+      </p>
+      <div class="btn-group">
+        <button id="fnDeclBtn" class="btn primary">Execute Function Declaration</button>
+        <button id="fnExprBtn" class="btn primary">Function Expression (GST)</button>
+        <button id="fnArrowBtn" class="btn primary">Arrow Function (Discount)</button>
+        <button id="fnAnonBtn" class="btn secondary">Anonymous Function</button>
+        <button id="fnIifeBtn" class="btn secondary">IIFE Info</button>
+      </div>
+      <div id="functionOutput" class="output-box">Click any function button to see the calculation output.</div>
+    </section>
+
+    <!-- 4. MODULE 3: EVENTS -->
+    <section id="events" class="card">
+      <h2>Module 3: JavaScript Events</h2>
+      <p class="subtitle">
+        Demonstrates Mouse, Keyboard, Form, and Window/Document events.
+      </p>
+
+      <div class="events-grid">
+        <!-- Mouse Events Box -->
+        <div id="mouseBox" class="interactive-box">
+          <h4>Mouse Event Area</h4>
+          <p>Hover over, move mouse, click, or double-click me!</p>
+          <button id="testMouseBtn" class="btn small">Test Mouse Events</button>
+        </div>
+
+        <!-- Keyboard & Form Events Box -->
+        <div class="interactive-box">
+          <h4>Keyboard & Form Events</h4>
+          <input type="text" id="keyInput" placeholder="Type here (keydown / keyup)..." />
+          <form id="demoForm">
+            <input type="text" id="nameInput" placeholder="Focus/Blur & Enter name..." required />
+            <button type="submit" class="btn small primary">Test Form Events</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button id="testKeyBtn" class="btn secondary">Test Keyboard Events</button>
+      </div>
+      <div id="eventOutput" class="output-box">Interact with the boxes above to log events in real time.</div>
+    </section>
+
+    <!-- 5. MODULE 4: EVENT TRIGGERS & HANDLING -->
+    <section id="triggers" class="card">
+      <h2>Module 4: Event Triggers & Event Handling</h2>
+      <p class="subtitle">
+        Demonstrates Inline Handling, DOM Property, <code>addEventListener</code>,
+        <code>removeEventListener</code>, <code>click()</code>,
+        <code>dispatchEvent()</code>, and <code>CustomEvent</code>.
+      </p>
+      <div class="btn-group">
+        <!-- Inline Event Handling -->
+        <button class="btn secondary" onclick="inlineWelcome()">Inline Event (Click Me)</button>
+        <!-- DOM Event Property -->
+        <button id="domPropBtn" class="btn secondary">DOM Property Event</button>
+        <!-- addEventListener / removeEventListener -->
+        <button id="triggerEventBtn" class="btn primary">Trigger Event</button>
+        <button id="removeListenerBtn" class="btn danger">Remove Event Listener</button>
+        <!-- Programmatic click() -->
+        <button id="autoAddBtn" class="btn primary">Auto Add to Cart (click())</button>
+        <!-- CustomEvent & dispatchEvent() -->
+        <button id="customEventBtn" class="btn primary">Generate Custom Event</button>
+      </div>
+      <div id="triggerOutput" class="output-box">Trigger outputs and custom event logs will appear here.</div>
+    </section>
+
+    <!-- 6. MODULE 5: POPUP BOXES -->
+    <section id="popups" class="card">
+      <h2>Module 5: JavaScript Popup Boxes</h2>
+      <p class="subtitle">
+        Demonstrates browser <code>alert()</code>, <code>confirm()</code>, and
+        <code>prompt()</code> dialog boxes.
+      </p>
+      <div class="btn-group">
+        <button id="alertBtn" class="btn primary">Alert Box</button>
+        <button id="confirmBtn" class="btn secondary">Confirm Order</button>
+        <button id="promptBtn" class="btn primary">Enter Customer Name</button>
+      </div>
+      <div id="popupOutput" class="output-box">Popup interaction results will be displayed here.</div>
+    </section>
 
     <!-- 7. MINI APPLICATION: FOOD MENU & SHOPPING CART -->
     <section id="menu" class="card">
@@ -67,9 +159,195 @@
 
       <div class="canteen-layout">
         <!-- Food Menu Grid (populated dynamically via JS) -->
-        <div id="foodGrid" class="food-grid"></div>
+        
+          <!-- Food Menu Grid (Static HTML cards + Dynamic JS cards) -->
+          <div id="foodGrid" class="food-grid">
 
-        <!-- Shopping Cart Panel -->
+            <!-- Extra Food Card 1 (Created in HTML) -->
+            <div class="food-card static-card" data-name="Paneer Butter Masala" data-category="Meals">
+              <img src=photos/panner-curry.jpg class="food-img">
+              <div class="category">Meals</div>
+              <h4>Paneer Butter Masala</h4>
+              <div class="price">₹130</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Paneer Butter Masala', 130)">
+                Add to Cart
+              </button>
+            </div>
+
+            <!-- Extra Food Card 2 (Created in HTML) -->
+            <div class="food-card static-card" data-name="Samosa (2 pcs)" data-category="Snacks">
+              <img src=photos/samosa.jpg class="food-img">
+              <div class="category">Snacks</div>
+              <h4>Samosa (2 pcs)</h4>
+              <div class="price">₹30</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Samosa (2 pcs)', 30)">
+                Add to Cart
+              </button>
+            </div>
+
+            <div class="food-card static-card" data-name="Sandwich" data-category="Snacks">
+              <img src="photos/sandwich.jpg" class="food-img">
+              <div class="category">Snacks</div>
+              <h4>Sandwich</h4>
+              <div class="price">₹80</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Sandwich', 80)">
+                Add to Cart
+              </button>
+            </div>
+
+            <div class="food-card static-card" data-name=" Special Sandwich" data-category="Snacks">
+              <img src=photos/sandwich-special.jpg class="food-img">
+              <div class="category">Snacks</div>
+              <h4>Special Sandwich</h4>
+              <div class="price">₹100</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Special Sandwich', 100)">
+                Add to Cart
+              </button>
+            </div>
+
+            <!-- Extra Food Card 3 (Created in HTML) -->
+            <div class="food-card static-card" data-name="Cold Coffee" data-category="Drinks">
+              <img src="photos/coffee.jpg" class="food-img">
+              <div class="category">Drinks</div>
+              <h4>Cold Coffee</h4>
+              <div class="price">₹60</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Cold Coffee', 60)">
+                Add to Cart
+              </button>
+            </div>
+
+            <div class="food-card static-card" data-name="Cardamom Tea" data-category="Drinks">
+              <img src=photos/Cardamom-Tea.jpg class="food-img">
+              <div class="category">Drinks</div>
+              <h4>Cardamom Tea</h4>
+              <div class="price">₹25</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Cold Coffee', 25)">
+                Add to Cart
+              </button>
+            </div>
+
+            <div class="food-card static-card" data-name="Cool Drinks" data-category="Drinks">
+              <img src=photos/drinks.jpg class="food-img">
+              <div class="category">Drinks</div>
+              <h4>Cool Drinks</h4>
+              <div class="price">₹20</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Cool Drinks', 20)">
+                Add to Cart
+              </button>
+            </div>
+
+            <!-- Extra Food Card 4 (Created in HTML) -->
+            <div class="food-card static-card" data-name="Veg Noodles" data-category="Meals">
+              <img src=photos/veg-noodles.jpg class="food-img">
+              <div class="category">Meals</div>
+              <h4>Veg Noodles</h4>
+              <div class="price">₹75</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Veg Noodles', 75)">
+                Add to Cart
+              </button>
+            </div>
+
+            <div class="food-card static-card" data-name="Chiken Noodles" data-category="Meals">
+              <img src=photos/Chicken-Noodles.jpg class="food-img">
+              <div class="category">Meals</div>
+              <h4>Chicken Noodles</h4>
+              <div class="price">₹85</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Chicken Noodles', 85)">
+                Add to Cart
+              </button>
+            </div>
+
+            <div class="food-card static-card" data-name="Chicken Curry" data-category="Meals">
+              <img src=photos/chicken-curry.jpg class="food-img">
+              <div class="category">Meals</div>
+              <h4>Chicken Curry</h4>
+              <div class="price">₹150</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Chicken-Curry', 150)">
+                Add to Cart
+              </button>
+            </div>
+
+            <div class="food-card static-card" data-name="Chicken Biryani" data-category="Meals">
+              <img src=photos/Chicken-biryani.jpg class="food-img">
+              <div class="category">Meals</div>
+              <h4>Chicken Biryani</h4>
+              <div class="price">₹250</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Chicken Biryani', 250)">
+                Add to Cart
+              </button>
+            </div>
+
+            <div class="food-card static-card" data-name="Mutton Biryani" data-category="Meals">
+              <img src=photos/mutton-biryani.jpg class="food-img">
+              <div class="category">Meals</div>
+              <h4>Mutton Biryani</h4>
+              <div class="price">₹450</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Mutton Biryani', 450)">
+                Add to Cart
+              </button>
+            </div>
+
+            <div class="food-card static-card" data-name="Dosa" data-category="Meals">
+              <img src=photos/dosa.jpg class="food-img">
+              <div class="category">Meals</div>
+              <h4>Masala Dosa</h4>
+              <div class="price">₹50</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Dosa', 50)">
+                Add to Cart
+              </button>
+            </div>
+
+            <div class="food-card static-card" data-name="Fired Rice" data-category="Meals">
+              <img src="photos/Fried-rice.jpg" class="food-img">
+              <div class="category">Meals</div>
+              <h4>Fired Rice</h4>
+              <div class="price">₹60</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Fired Rice', 60)">
+                Add to Cart
+              </button>
+            </div>
+
+            <div class="food-card static-card" data-name="Paneer Firedrice" data-category="Meals">
+              <img src="photos/paneer-fired-rice.jpg" class="food-img">
+              <div class="category">Meals</div>
+              <h4>Paneer Firedrice</h4>
+              <div class="price">₹70</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Paneer Firedrice', 70)">
+                Add to Cart
+              </button>
+            </div>
+
+            <div class="food-card static-card" data-name="Chicken Fried-rice" data-category="Meals">
+              <img src="photos/Chicken-fried-rice.jpg" class="food-img">
+              <div class="category">Meals</div>
+              <h4>Chicken Fried-rice</h4>
+              <div class="price">₹70</div>
+              <button class="btn primary small full-width add-to-cart-btn"
+                onclick="addStaticItem('Chicken Fried-rice', 70)">
+                Add to Cart
+              </button>
+            </div>
+
+
+          </div>
+       
+      </div>
+       <!-- Shopping Cart Panel -->
         <aside class="cart-panel">
           <h3>Your Cart</h3>
           <div id="cartItems" class="cart-items">
@@ -83,7 +361,6 @@
           </div>
           <button id="placeOrderBtn" class="btn primary full-width">Place Order</button>
         </aside>
-      </div>
     </section>
 
   </main>
