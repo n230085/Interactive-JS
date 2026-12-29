@@ -7,7 +7,10 @@ var legacyMessage = "Legacy var variable (global/function scoped)";
 let customerName = "Guest";
 let cart = [];
 
-
+// DOM References for Menu & Cart
+const foodSearch = document.getElementById("foodSearch");
+const categoryFilter = document.getElementById("categoryFilter");
+const cartItemsEl = document.getElementById("cartItems");
 
 /* =========================================================
    MODULE 2: FUNCTIONS
@@ -253,15 +256,32 @@ document.getElementById("promptBtn").addEventListener("click", () => {
   }
 });
 
+/* =========================================================
+   MINI APPLICATION: FOOD MENU & SHOPPING CART
+   ========================================================= */
 
-function addToCart(id) {
-  const item = menuItems.find((i) => i.id === id);
-  const existing = cart.find((c) => c.id === id);
+// Filter static HTML food cards by search text & category
+function renderMenu() {
+  const query = foodSearch.value.trim().toLowerCase();
+  const category = categoryFilter.value;
+
+  document.querySelectorAll(".static-card").forEach((card) => {
+    const name = (card.dataset.name || "").trim().toLowerCase();
+    const cat = (card.dataset.category || "").trim();
+    const matchesSearch = name.includes(query);
+    const matchesCat = category === "All" || cat === category;
+    card.style.display = matchesSearch && matchesCat ? "block" : "none";
+  });
+}
+
+// Add static HTML food item to cart
+function addStaticItem(name, price) {
+  const existing = cart.find((c) => c.name === name);
 
   if (existing) {
     existing.qty += 1;
   } else {
-    cart.push({ ...item, qty: 1 });
+    cart.push({ id: Date.now() + Math.floor(Math.random() * 1000), name, price, qty: 1 });
   }
   updateCart();
 }
