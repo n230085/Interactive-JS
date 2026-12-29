@@ -6,8 +6,32 @@
   <title>Campus Canteen Ordering System | JS Lab 03</title>
   <!-- External CSS -->
   <link rel="stylesheet" href="style.css" />
+  <!-- library 1 : Typewriter library -->
+   <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js" defer></script>
+   <!-- library 2: practicles  -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+  <!-- Library 3: Vanilla Tilt.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
+  <!-- Library 4:GSAP CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <!--library 5: Anime.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+  <!-- libray 6:Three.js (required by Vanta.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+  <!-- library 7:Vanta.js Waves Effect CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js" defer></script>
+  <!-- ScrollReveal.js CDN -->
+  <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js" defer></script>
   <!-- External JavaScript with defer -->
   <script src="script.js" defer></script>
+  <script src="/js/typewrite.js" defer></script>
+  <script src="/js/Vanilla-Tilt.js" defer></script>
+  <script src="/js/practticals.js" defer></script>
+  <script src="/js/gsap-init.js" defer></script>
+  <script src="/js/Anime.js" defer></script>
+  <script src="/js/Vanta.js" defer></script>
+
+
 </head>
 <body>
 
@@ -28,18 +52,24 @@
   <main class="container">
 
    
-    <section id="home" class="card hero">
-      <h1>Welcome to <span id="canteenTitle">RGUKT Campus Canteen</span></h1>
-      <p>
-        WT Lab Task 03 – Interactive JavaScript Web Page demonstrating Variables,
-        Scope, Functions, Events, Event Triggers, Popup Boxes, and a live
-        Shopping Cart.
-      </p>
-      <div class="btn-group">
-        <a href="#menu" class="btn primary">Explore Food Menu</a>
-        <a href="#variables" class="btn secondary">Start JS Modules</a>
+<section id="home" class="card hero">
+      <!-- Particles.js background container -->
+      <div id="particles-js"></div>
+
+      <div class="hero-content">
+        <h1>Welcome to <span id="canteenTitle">Scholar’s Spice Campus Canteen</span></h1>
+        <h2 id="typewriterText" class="typewriter-line"></h2>
+        <p>
+          Interactive JavaScript Web Page demonstrating Variables,
+          Scope, Functions, Events, Event Triggers, Popup Boxes, and a live
+          Shopping Cart.
+        </p>
+        <div class="btn-group">
+          <a href="#menu" class="btn primary">Explore Food Menu</a>
+          <a href="#variables" class="btn secondary">Start JS Modules</a>
+        </div>
+        <p class="customer-badge">Customer: <strong id="customerDisplay">Guest</strong></p>
       </div>
-      <p class="customer-badge">Customer: <strong id="customerDisplay">Guest</strong></p>
     </section>
 
  

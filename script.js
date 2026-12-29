@@ -380,3 +380,5 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCart();
   console.log("DOMContentLoaded: Page is ready");
 });
+
+
